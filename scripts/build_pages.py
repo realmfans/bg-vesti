@@ -11,6 +11,7 @@ import shutil
 from datetime import datetime, timezone
 from email.utils import format_datetime
 from html import escape
+from urllib.parse import quote
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -32,10 +33,12 @@ CATS = {
 TXT = {
     "bg": {"home": "Начало", "headlines": "Заглавия от медиите", "back": "← Към началото", "by": "Автор",
            "other": "Read this article in English", "note": "Заглавията водят към статиите на съответните издатели. Авторските права са на техните автори.",
-           "contact": "Контакт", "locale": "bg_BG"},
+           "contact": "Контакт", "locale": "bg_BG", "about": "За нас",
+           "share": "Сподели:", "copy": "Копирай връзката", "copied": "Копирано!", "more": "Още…"},
     "en": {"home": "Home", "headlines": "Media headlines", "back": "← Back to home", "by": "By",
            "other": "Прочетете статията на български", "note": "Headlines link to the original stories on each publisher's site. Copyright belongs to their authors.",
-           "contact": "Contact", "locale": "en_GB"},
+           "contact": "Contact", "locale": "en_GB", "about": "About us",
+           "share": "Share:", "copy": "Copy link", "copied": "Copied!", "more": "More…"},
 }
 
 
@@ -67,6 +70,32 @@ def rfc822(iso):
     except ValueError:
         d = datetime.now(timezone.utc)
     return format_datetime(d)
+
+
+def share_bar(url, title, t):
+    u, both = quote(url, safe=""), quote(title + " " + url, safe="")
+    return (f'<div class="share"><span>{t["share"]}</span>'
+            f'<a class="fb" href="https://www.facebook.com/sharer/sharer.php?u={u}" target="_blank" rel="noopener">Facebook</a>'
+            f'<a class="wa" href="https://wa.me/?text={both}" target="_blank" rel="noopener">WhatsApp</a>'
+            f'<a class="vb" href="viber://forward?text={both}">Viber</a>'
+            f'<a class="ms m-only" href="fb-messenger://share/?link={u}">Messenger</a>'
+            f'<a class="tg" href="https://t.me/share/url?url={u}&amp;text={quote(title, safe="")}" target="_blank" rel="noopener">Telegram</a>'
+            f'<button type="button" data-copy="{escape(url)}" data-done="{escape(t["copied"])}">{t["copy"]}</button>'
+            f'<button type="button" data-native hidden>{t["more"]}</button></div>')
+
+
+SHARE_JS = """<script>
+document.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-copy]");
+  if (b) {
+    var done = function () { var o = b.textContent; b.textContent = b.getAttribute("data-done"); setTimeout(function () { b.textContent = o; }, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(b.getAttribute("data-copy")).then(done, function () {}); else done();
+  }
+  var n = e.target.closest("[data-native]");
+  if (n && navigator.share) navigator.share({ title: document.title, url: location.href }).catch(function () {});
+});
+if (navigator.share) document.querySelectorAll("[data-native]").forEach(function (n) { n.hidden = false; });
+</script>"""
 
 
 def page(art, lang):
@@ -154,15 +183,17 @@ def page(art, lang):
       <div class="meta">{nice_date(art['date'], lang)}{(' · ' + t['by'] + ' ' + escape(art['author'])) if art.get('author') else ''}</div>
       {pic}
       <div class="body">{body}</div>
+      {share_bar(url, title, t)}
       {other_link}
     </article>
   </main>
   <footer class="footer">
     <div class="wrap footer-grid">
-      <div><strong>{escape(site)}</strong><p>{escape(CONFIG['about'][lang])}</p></div>
+      <div><strong>{escape(site)}</strong><p>{escape(CONFIG['about'][lang])} <a href="{up}{path_for('about', lang)}">{t['about']}</a></p></div>
       <div><p>{t['note']}</p>{contact}</div>
     </div>
   </footer>
+  {SHARE_JS}
 </body>
 </html>
 """
