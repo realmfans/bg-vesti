@@ -68,6 +68,14 @@
     return { v: a[other], fallback: true, hasOther: false };
   }
 
+  // Each article has its own page (made by scripts/build_pages.py); the offline preview uses #/a/ links instead.
+  function artUrl(a) {
+    if (window.__DATA__) return "#/a/" + encodeURIComponent(a.slug);
+    var x = view(a);
+    var lang = x.fallback ? (state.lang === "bg" ? "en" : "bg") : state.lang;
+    return (lang === "en" ? "en/" : "") + "a/" + encodeURIComponent(a.slug) + "/";
+  }
+
   function pic(a, cls) {
     if (a.image) return '<div class="pic ' + cls + '" style="background-image:url(&quot;' + esc(a.image) + '&quot;)"></div>';
     return '<div class="pic placeholder c-' + esc(a.category) + " " + cls + '"><span>' + esc(catName(a.category)) + "</span></div>";
@@ -103,7 +111,7 @@
   // ---------- pieces ----------
   function cardHTML(a) {
     var x = view(a);
-    return '<a class="card" href="#/a/' + esc(a.slug) + '">' + pic(a, "") +
+    return '<a class="card" href="' + esc(artUrl(a)) + '">' + pic(a, "") +
       '<span class="kicker">' + esc(catName(a.category)) + "</span>" +
       "<h3>" + esc(x.v.title) + "</h3>" +
       (x.v.summary ? "<p>" + esc(x.v.summary) + "</p>" : "") +
@@ -148,7 +156,7 @@
     var left = "", restHTML = "";
     if (hero) {
       var x = view(hero);
-      left += '<a class="hero" href="#/a/' + esc(hero.slug) + '">' + pic(hero, "") +
+      left += '<a class="hero" href="' + esc(artUrl(hero)) + '">' + pic(hero, "") +
         '<span class="kicker">' + esc(catName(hero.category)) + "</span><h2>" + esc(x.v.title) + "</h2>" +
         (x.v.summary ? "<p>" + esc(x.v.summary) + "</p>" : "") +
         '<span class="meta">' + esc(fmtDate(hero.date)) + "</span></a>";

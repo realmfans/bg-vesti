@@ -29,8 +29,8 @@ img { max-width: 100%; height: auto; display: block; }
 .masthead-top { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; font-size: 13px; color: var(--muted); }
 .today::first-letter { text-transform: uppercase; }
 .lang { display: inline-flex; border: 1px solid var(--ink); border-radius: 999px; overflow: hidden; }
-.lang button { border: 0; background: transparent; padding: 5px 12px; font: 600 13px var(--sans); cursor: pointer; color: var(--ink); }
-.lang button.on { background: var(--ink); color: var(--paper); }
+.lang button, .lang a { border: 0; background: transparent; padding: 5px 12px; font: 600 13px var(--sans); cursor: pointer; color: var(--ink); text-decoration: none; }
+.lang button.on, .lang a.on { background: var(--ink); color: var(--paper); }
 .logo { display: block; text-align: center; text-decoration: none; font: 700 clamp(38px, 8vw, 68px)/1.05 var(--serif); letter-spacing: -0.02em; margin: 14px 0 4px; }
 .tagline { text-align: center; margin: 0 0 12px; font: italic 15px var(--serif); color: var(--muted); }
 .nav { display: flex; gap: 4px; overflow-x: auto; border-top: 1px solid var(--rule); padding-top: 6px; padding-bottom: 6px; scrollbar-width: none; }
@@ -107,7 +107,7 @@ main.wrap { padding-top: 26px; padding-bottom: 50px; min-height: 60vh; }
 .article .body a { color: var(--green); }
 .back { display: table; margin-bottom: 18px; text-decoration: none; font: 600 14px var(--sans); color: var(--red); }
 .other-lang { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 15px; }
-.other-lang button { background: none; border: 0; padding: 0; color: var(--green); font: 600 15px var(--sans); cursor: pointer; text-decoration: underline; }
+.other-lang button, .other-lang a { background: none; border: 0; padding: 0; color: var(--green); font: 600 15px var(--sans); cursor: pointer; text-decoration: underline; }
 
 .empty { padding: 30px 0; color: var(--muted); }
 
