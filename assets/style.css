@@ -111,6 +111,15 @@ main.wrap { padding-top: 26px; padding-bottom: 50px; min-height: 60vh; }
 
 .empty { padding: 30px 0; color: var(--muted); }
 
+/* Share buttons */
+.share { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 30px 0 8px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.share span { font: 600 13px var(--sans); color: var(--muted); margin-right: 2px; }
+.share a, .share button { font: 600 13px var(--sans); padding: 8px 13px; border-radius: 999px; border: 1px solid var(--rule); background: var(--card); color: var(--ink); text-decoration: none; cursor: pointer; min-height: 36px; }
+.share a:hover, .share button:hover { border-color: var(--ink); }
+.share .fb { color: #1877f2; } .share .wa { color: #128c4b; } .share .vb { color: #7360f2; } .share .tg { color: #229ed9; } .share .ms { color: #0866ff; }
+.share .m-only { display: none; }
+@media (max-width: 700px) { .share .m-only { display: inline-block; } }
+
 /* Footer */
 .footer { border-top: 3px double var(--ink); padding: 26px 0 40px; font-size: 14px; color: #45454a; }
 .footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }

@@ -88,7 +88,7 @@
     $("logo").textContent = c.siteName[L];
     $("tagline").textContent = c.tagline[L];
     $("foot-name").textContent = c.siteName[L];
-    $("foot-about").textContent = c.about[L];
+    $("foot-about").innerHTML = esc(c.about[L]) + ' <a href="' + (window.__DATA__ ? "#/a/about" : (L === "en" ? "en/" : "") + "a/about/") + '">' + (L === "en" ? "About us" : "За нас") + "</a>";
     $("foot-note").textContent = t("note");
     $("foot-updated").textContent = state.news.updated ? t("updated") + ": " + ago(state.news.updated) : "";
     $("foot-contact").innerHTML = c.contactEmail ? t("contact") + ': <a href="mailto:' + esc(c.contactEmail) + '">' + esc(c.contactEmail) + "</a>" : "";
@@ -150,7 +150,7 @@
 
   // ---------- pages ----------
   function pageHome() {
-    var arts = state.articles.filter(function (a) { return view(a).v && view(a).v.title; });
+    var arts = state.articles.filter(function (a) { return a.category !== "site" && view(a).v && view(a).v.title; });
     var hero = arts.filter(function (a) { return a.featured; })[0] || arts[0];
     var rest = arts.filter(function (a) { return a !== hero; });
     var left = "", restHTML = "";
