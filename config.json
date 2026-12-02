@@ -1,0 +1,24 @@
+{
+  "siteName": { "bg": "БГ Вести", "en": "BG Vesti" },
+  "tagline": {
+    "bg": "Новините от България — на едно място",
+    "en": "News from Bulgaria — all in one place"
+  },
+  "about": {
+    "bg": "БГ Вести събира заглавия от водещи български медии и публикува собствени материали на български и английски език.",
+    "en": "BG Vesti gathers headlines from leading Bulgarian media and publishes its own stories in Bulgarian and English."
+  },
+  "contactEmail": "you@example.com",
+  "maxItemsPerFeed": 30,
+  "feeds": [
+    { "name": "БТА", "url": "https://www.bta.bg/bg/rss/free", "lang": "bg", "home": "https://www.bta.bg/bg" },
+    { "name": "Дневник", "url": "https://www.dnevnik.bg/rss/", "lang": "bg", "home": "https://www.dnevnik.bg" },
+    { "name": "Mediapool", "url": "https://www.mediapool.bg/rss", "lang": "bg", "home": "https://www.mediapool.bg" },
+    { "name": "Actualno", "url": "https://www.actualno.com/rss", "lang": "bg", "home": "https://www.actualno.com" },
+    { "name": "Стандарт", "url": "https://www.standartnews.com/rss?p=1", "lang": "bg", "home": "https://www.standartnews.com" },
+
+    { "name": "BTA", "url": "https://www.bta.bg/en/rss/free", "lang": "en", "home": "https://www.bta.bg/en" },
+    { "name": "Novinite", "url": "https://www.novinite.com/services/news_rdf.php", "lang": "en", "home": "https://www.novinite.com" },
+    { "name": "The Sofia Globe", "url": "https://sofiaglobe.com/feed/", "lang": "en", "home": "https://sofiaglobe.com" }
+  ]
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>БГ Вести</title>
+  <meta name="description" content="Новините от България — на едно място. News from Bulgaria — all in one place.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="tricolor" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="masthead">
+    <div class="wrap masthead-top">
+      <span class="today" id="today"></span>
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="bg" type="button">БГ</button>
+        <button data-lang="en" type="button">EN</button>
+      </div>
+    </div>
+    <div class="wrap">
+      <a href="#/" class="logo" id="logo">БГ Вести</a>
+      <p class="tagline" id="tagline"></p>
+    </div>
+    <nav class="nav wrap" id="nav" aria-label="Sections"></nav>
+  </header>
+
+  <main class="wrap" id="app" aria-live="polite"></main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong id="foot-name">БГ Вести</strong>
+        <p id="foot-about"></p>
+      </div>
+      <div>
+        <p id="foot-note"></p>
+        <p id="foot-updated" class="muted"></p>
+        <p id="foot-contact"></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
