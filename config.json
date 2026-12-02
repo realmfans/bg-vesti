@@ -8,6 +8,7 @@
     "bg": "БГ Вести събира заглавия от водещи български медии и публикува собствени материали на български и английски език.",
     "en": "BG Vesti gathers headlines from leading Bulgarian media and publishes its own stories in Bulgarian and English."
   },
+  "siteUrl": "https://realmfans.github.io/bg-vesti",
   "contactEmail": "stan.soccer@hotmail.com",
   "maxItemsPerFeed": 30,
   "feeds": [
