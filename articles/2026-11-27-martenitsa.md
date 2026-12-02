@@ -20,8 +20,6 @@ summary_en: Why Bulgarians give each other martenitsi on March 1 — and what to
 - Свалят се, когато човек види щъркел, лястовица или цъфнало дърво
 - След това често се завързват на клон на дърво
 
-> Примерна статия — заменете я със свой материал.
-
 [EN]
 Every year on **March 1** — Baba Marta Day — Bulgarians give each other martenitsi: small ornaments made of twisted red and white threads.
 
@@ -34,5 +32,3 @@ White is usually linked with purity and long life, and red with health and stren
 - People wear it on the wrist or pinned to their clothes
 - They take it off on seeing the first stork, swallow or blossoming tree
 - Then it is often tied to the branch of a tree
-
-> Sample article — replace it with your own story.
