@@ -32,13 +32,16 @@ jobs:
       - name: Build my articles
         run: python scripts/build_articles.py
 
+      - name: Make article pages, sitemap and RSS
+        run: python scripts/build_pages.py
+
       - name: Fetch headlines
         run: python scripts/fetch_feeds.py
 
       - name: Collect website files
         run: |
           mkdir _site
-          cp -r index.html assets data images config.json _site/
+          cp -r index.html assets data images config.json a en sitemap.xml feed.xml _site/
 
       - uses: actions/configure-pages@v5
 
