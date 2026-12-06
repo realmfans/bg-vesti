@@ -2,7 +2,7 @@
 date: 2026-12-05
 category: sport
 author: Редакцията / The Editors
-featured: yes
+featured: no
 title_bg: Нападение срещу фенове на Левски в Марсилия: 11 ранени, „Велодром“ ще бъде празен на следващия мач в Лига Европа
 title_en: Levski fans attacked in Marseille: 11 injured, Vélodrome shut for next Europa League game
 summary_bg: Фенове на Марсилия нахлуха в гостуващия сектор минути преди мача с Левски. УЕФА нареди следващият европейски мач на „Велодром“ да е без публика.
